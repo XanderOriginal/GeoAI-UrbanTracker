@@ -51,9 +51,16 @@ export default function MapView({ selectedPoint, radius, onMapClick, step }) {
         zoomControl={false}
         attributionControl={false}
       >
+        {/* Esri Dark Gray Canvas: free, no API key required */}
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-          attribution=""
+          url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+          attribution="Tiles &copy; Esri"
+          maxNativeZoom={16}
+          maxZoom={19}
+        />
+        <TileLayer
+          url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+          maxNativeZoom={16}
           maxZoom={19}
         />
 
@@ -100,7 +107,7 @@ export default function MapView({ selectedPoint, radius, onMapClick, step }) {
 
       {/* Attribution */}
       <div className="map-attribution">
-        © CartoDB · Sentinel-2 / Copernicus
+        © Esri · Sentinel-2 / Copernicus
       </div>
     </div>
   );
